@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pay Fine</title>
+</head>
+<body>
+
+<h2>Pay Fine</h2>
+
+<form method="POST" action="/transaction/fine">
+
+  <label>Book Name:</label>
+  <input type="text" value="Sample Book" readonly><br><br>
+
+  <label>Fine Amount:</label>
+  <input type="text" value="<%= fine %>" readonly><br><br>
+
+  <label>Fine Paid:</label>
+  <input type="checkbox" name="finePaid"><br><br>
+
+  <label>Remarks:</label>
+  <textarea name="remarks"></textarea><br><br>
+
+  <button type="submit">Confirm</button>
+
+</form>
+
+<a href="/transaction">Back</a>
+
+</body>
+</html>

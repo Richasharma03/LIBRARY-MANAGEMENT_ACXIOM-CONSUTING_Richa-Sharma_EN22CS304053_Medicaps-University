@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Issue Book</title>
+</head>
+<body>
+
+<h2>Issue Book</h2>
+
+<form method="POST" action="/transaction/issue">
+
+  <!-- Book Name -->
+  <label>Book Name:</label>
+  <input type="text" name="bookName" id="bookName" required><br><br>
+
+  <!-- Author (Auto Fill) -->
+  <label>Author:</label>
+  <input type="text" name="author" id="author" readonly><br><br>
+
+  <!-- Issue Date -->
+  <label>Issue Date:</label>
+  <input type="date" name="issueDate" id="issueDate" required><br><br>
+
+  <!-- Return Date -->
+  <label>Return Date:</label>
+  <input type="date" name="returnDate" id="returnDate" required><br><br>
+
+  <!-- Remarks -->
+  <label>Remarks:</label>
+  <textarea name="remarks"></textarea><br><br>
+
+  <button type="submit">Confirm</button>
+  <button type="reset">Cancel</button>
+
+</form>
+
+<a href="/transaction">Back</a>
+
+<script>
+  // Dummy auto-fill author (later DB se aayega)
+  document.getElementById("bookName").addEventListener("change", function() {
+    document.getElementById("author").value = "Auto Author";
+  });
+
+  // Auto set today date
+  const today = new Date().toISOString().split("T")[0];
+  document.getElementById("issueDate").min = today;
+
+  // Auto set return date = +15 days
+  document.getElementById("issueDate").addEventListener("change", function() {
+    let issue = new Date(this.value);
+    let returnDate = new Date(issue);
+    returnDate.setDate(issue.getDate() + 15);
+
+    let formatted = returnDate.toISOString().split("T")[0];
+    document.getElementById("returnDate").value = formatted;
+    document.getElementById("returnDate").max = formatted;
+  });
+</script>
+
+</body>
+</html>

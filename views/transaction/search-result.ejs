@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search Result</title>
+</head>
+<body>
+
+<h2>Available Books</h2>
+
+<form action="/transaction/issue" method="GET">
+
+<table border="1">
+  <tr>
+    <th>Book Name</th>
+    <th>Author</th>
+    <th>Serial No</th>
+    <th>Available</th>
+    <th>Select</th>
+  </tr>
+
+  <% books.forEach(book => { %>
+    <tr>
+      <td><%= book.name %></td>
+      <td><%= book.author %></td>
+      <td><%= book.serial %></td>
+      <td><%= book.available %></td>
+      <td>
+        <% if(book.available === "Y") { %>
+          <input type="radio" name="book" value="<%= book.serial %>">
+        <% } %>
+      </td>
+    </tr>
+  <% }) %>
+
+</table>
+
+<br>
+
+<button type="submit">Issue Selected Book</button>
+
+</form>
+
+<a href="/transaction/search">Back</a>
+
+</body>
+</html>

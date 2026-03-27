@@ -1,0 +1,18 @@
+<h2>Issue Requests</h2>
+
+<table border="1">
+<tr>
+  <th>Book</th>
+  <th>User</th>
+</tr>
+
+<% requests.forEach(r => { %>
+<tr>
+  <td><%= r.book %></td>
+  <td><%= r.user %></td>
+</tr>
+<% }) %>
+
+</table>
+
+<a href="/reports">Back</a>

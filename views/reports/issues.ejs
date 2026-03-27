@@ -1,0 +1,20 @@
+<h2>Active Issues</h2>
+
+<table border="1">
+<tr>
+  <th>Book</th>
+  <th>User</th>
+  <th>Return Date</th>
+</tr>
+
+<% issues.forEach(i => { %>
+<tr>
+  <td><%= i.book %></td>
+  <td><%= i.user %></td>
+  <td><%= i.returnDate %></td>
+</tr>
+<% }) %>
+
+</table>
+
+<a href="/reports">Back</a>

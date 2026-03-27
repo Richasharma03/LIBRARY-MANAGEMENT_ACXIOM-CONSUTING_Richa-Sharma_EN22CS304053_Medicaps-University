@@ -1,0 +1,20 @@
+<h2>Membership List</h2>
+
+<table border="1">
+<tr>
+  <th>ID</th>
+  <th>Name</th>
+  <th>Status</th>
+</tr>
+
+<% members.forEach(m => { %>
+<tr>
+  <td><%= m.id %></td>
+  <td><%= m.name %></td>
+  <td><%= m.status %></td>
+</tr>
+<% }) %>
+
+</table>
+
+<a href="/reports">Back</a>

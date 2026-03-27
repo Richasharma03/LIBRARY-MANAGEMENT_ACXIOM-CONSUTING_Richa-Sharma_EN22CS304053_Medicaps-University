@@ -1,0 +1,18 @@
+<h2>Master List of Movies</h2>
+
+<table border="1">
+<tr>
+  <th>Name</th>
+  <th>Director</th>
+</tr>
+
+<% movies.forEach(m => { %>
+<tr>
+  <td><%= m.name %></td>
+  <td><%= m.director %></td>
+</tr>
+<% }) %>
+
+</table>
+
+<a href="/reports">Back</a>

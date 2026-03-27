@@ -1,0 +1,20 @@
+<h2>Overdue Returns</h2>
+
+<table border="1">
+<tr>
+  <th>Book</th>
+  <th>User</th>
+  <th>Delay</th>
+</tr>
+
+<% overdue.forEach(o => { %>
+<tr>
+  <td><%= o.book %></td>
+  <td><%= o.user %></td>
+  <td><%= o.delay %></td>
+</tr>
+<% }) %>
+
+</table>
+
+<a href="/reports">Back</a>
